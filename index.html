@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart File Management</title>
+    <!-- Load TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles can go here if needed */
+        html, body, #app {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Add a simple fade-in for page transitions */
+        .page {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- App Root -->
+    <div id="app" class="h-full">
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page flex items-center justify-center min-h-screen bg-gray-50 p-4 hidden">
+            <div class="rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-md w-full max-w-md">
+                <div class="flex flex-col space-y-1.5 p-6">
+                    <h3 class="text-center text-3xl font-bold tracking-tight">Smart File Management</h3>
+                    <p class="text-sm text-slate-500 text-center">Sign in to your secure workspace</p>
+                </div>
+                <div class="p-6 pt-0">
+                    <form id="login-form" class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium leading-none" for="login-email">Email</label>
+                            <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="login-email" type="email" placeholder="m@example.com" value="user@demo.com" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium leading-none" for="login-password">Password</label>
+                            <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="login-password" type="password" value="password123" required>
+                        </div>
+                        <button id="login-button" type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-slate-900 text-white hover:bg-slate-900/90 h-10 px-4 py-2 w-full">
+                            Sign In
+                        </button>
+                    </form>
+                </div>
+                <div class="flex items-center p-6 pt-0 justify-center">
+                    <p class="text-sm text-slate-600">
+                        Don't have an account? <a href="#register" class="font-medium text-slate-900 hover:underline">Sign up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page flex items-center justify-center min-h-screen bg-gray-50 py-12 px-4 hidden">
+            <div class="rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-md w-full max-w-lg">
+                <div class="flex flex-col space-y-1.5 p-6">
+                    <h3 class="text-center text-3xl font-bold tracking-tight">Create an Account</h3>
+                    <p class="text-sm text-slate-500 text-center">Get started with your secure workspace today.</p>
+                </div>
+                <div class="p-6 pt-0">
+                    <form id="register-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-name">Name</label>
+                                <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="register-name" name="name" required>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-email">Email</label>
+                                <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="register-email" name="email" type="email" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-password">Password</label>
+                                <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="register-password" name="password" type="password" required>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-confirmPassword">Confirm Password</label>
+                                <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="register-confirmPassword" name="confirmPassword" type="password" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-mobile">Mobile Number</label>
+                                <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="register-mobile" name="mobile">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-pincode">Pincode</label>
+                                <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="register-pincode" name="pincode">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-country">Country</label>
+                                <div class="relative">
+                                    <select class="flex h-10 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-sm appearance-none" id="register-country" name="country" required>
+                                        <option value="">Select a country</option>
+                                    </select>
+                                    <svg class="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium leading-none" for="register-state">State</label>
+                                <div class="relative">
+                                    <select class="flex h-10 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-sm appearance-none" id="register-state" name="state" required disabled>
+                                        <option value="">Select a state</option>
+                                    </select>
+                                    <svg class="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="register-button" type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-slate-900 text-white hover:bg-slate-900/90 h-10 px-4 py-2 w-full">
+                            Create Account
+                        </button>
+                    </form>
+                </div>
+                <div class="flex items-center p-6 pt-0 justify-center">
+                    <p class="text-sm text-slate-600">
+                        Already have an account? <a href="#login" class="font-medium text-slate-900 hover:underline">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workspace Page -->
+        <div id="workspacePage" class="page flex h-screen bg-gray-50 overflow-hidden hidden">
+            <!-- Mobile Sidebar Overlay -->
+            <div id="sidebar-overlay" class="fixed inset-0 z-40 bg-black/50 md:hidden hidden"></div>
+            
+            <!-- Sidebar (Mobile and Desktop) -->
+            <nav id="sidebar" class="flex flex-col h-full bg-white border-r border-slate-200 p-4 fixed top-0 left-0 w-72 z-50 -translate-x-full transition-transform md:relative md:translate-x-0 md:z-auto">
+                <!-- Content injected by renderSidebar -->
+            </nav>
+            
+            <!-- Main Area -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <!-- Navbar -->
+                <header id="navbar" class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-6">
+                    <!-- Content injected by renderNavbar -->
+                </header>
+                
+                <!-- Main Content -->
+                <main id="mainContent" class="flex-1 overflow-y-auto p-4 md:p-6">
+                    <!-- Content injected by renderMainContent -->
+                </main>
+            </div>
+            
+            <!-- Excel Viewer Panel -->
+            <div id="excelViewer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-white shadow-2xl z-40 border-l border-slate-200 flex flex-col transition-transform transform translate-x-full ease-in-out duration-300">
+                <!-- Content injected by renderExcelViewer -->
+            </div>
+        </div>
+
+    </div> <!-- End #app -->
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-0 right-0 z-[100] p-4 space-y-2 max-w-sm w-full">
+        <!-- Toasts injected here -->
+    </div>
+
+    <!-- Dialog (Modal) Container -->
+    <div id="dialog-container" class="hidden">
+        <!-- Dialogs injected here -->
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="page fixed inset-0 flex items-center justify-center h-screen bg-gray-50 z-[200] hidden">
+        <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-slate-900"></div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script type="module">
+        // --- ICONS (SVG Strings) ---
+        const ICONS = {
+            folder: `<svg class="h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>`,
+            fileExcel: `<svg class="h-5 w-5 mr-3 text-green-600 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M12 18h-1"></path><path d="M15 18h-1"></path><path d="M9 18h-1"></path><path d="M16 12l-4 4-4-4"></path><path d="M12 12v6"></path></svg>`,
+            plus: `<svg class="h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+            upload: `<svg class="h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>`,
+            logout: `<svg class="h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>`,
+            search: `<svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
+            x: `<svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+            eye: `<svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+            trash: `<svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`,
+            menu: `<svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>`,
+            file: `<svg class="h-16 w-16 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>`,
+            folderLarge: `<svg class="h-16 w-16 text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>`,
+        };
+
+        // --- MOCK API ---
+        const mockApi = {
+          _db: {
+            users: [{ id: 'u1', name: 'Demo User', email: 'user@demo.com', password: 'password123', mobile: '9876543210', country: 'USA', state: 'California', pincode: '90210' }],
+            folders: [
+              { id: 'f1', name: 'Q4 Reports', userId: 'u1', createdAt: '2023-10-28T10:00:00Z' },
+              { id: 'f2', name: 'Client Invoices', userId: 'u1', createdAt: '2023-10-27T11:00:00Z' },
+              { id: 'f3', name: 'Project Phoenix', userId: 'u1', createdAt: '2023-10-26T12:00:00Z' },
+            ],
+            files: [
+              { id: 'file1', folderId: 'f1', name: 'Quarterly-Sales.xlsx', type: 'excel', createdAt: '2023-10-28T10:05:00Z', sheets: [{ id: 's1', name: 'Sheet1', data: [['Region', 'Sales Rep', 'Amount', 'Date'], ['North', 'John Doe', 50000, '2023-10-01'], ['South', 'Jane Smith', 45000, '2023-10-02'], ['East', 'Mikey Brown', 62000, '2023-10-03']] }, { id: 's2', name: 'Sheet2', data: [['Product', 'Units Sold', 'Price'], ['Widget A', 150, 100], ['Widget B', 200, 75]] }] },
+              { id: 'file2', folderId: 'f1', name: 'Expense-Report.xlsx', type: 'excel', createdAt: '2023-10-28T11:20:00Z', sheets: [{ id: 's3', name: 'Expenses', data: [['Date', 'Category', 'Amount', 'Vendor'], ['2023-10-05', 'Travel', 450, 'Airlines C-137'], ['2023-10-06', 'Meals', 120, 'Big Kahuna Burger']] }] },
+              { id: 'file3', folderId: 'f2', name: 'Client-ABC.xlsx', type: 'excel', createdAt: '2023-10-27T11:05:00Z', sheets: [{ id: 's4', name: 'Invoice', data: [['Item', 'Hours', 'Rate'], ['Design', 10, 150]] }] },
+            ],
+          },
+          _delay: (ms = 500) => new Promise((resolve) => setTimeout(resolve, ms)),
+          post: async (url, data) => {
+            await mockApi._delay();
+            if (url === '/api/register') {
+              if (mockApi._db.users.find((u) => u.email === data.email)) return Promise.reject({ status: 400, data: { message: 'Email already exists.' } });
+              const newUser = { id: `u${Date.now()}`, ...data };
+              mockApi._db.users.push(newUser);
+              return { status: 201, data: { message: 'User registered successfully.' } };
+            }
+            if (url === '/api/login') {
+              const user = mockApi._db.users.find((u) => u.email === data.email && u.password === data.password);
+              if (user) {
+                const { password, ...userData } = user;
+                return { status: 200, data: { message: 'Login successful.', token: `mock-token-${user.id}`, user: userData } };
+              }
+              return Promise.reject({ status: 401, data: { message: 'Invalid email or password.' } });
+            }
+            if (url === '/api/folders/create') {
+              const newFolder = { id: `f${Date.now()}`, name: data.name, userId: data.userId, createdAt: new Date().toISOString() };
+              mockApi._db.folders.push(newFolder);
+              return { status: 201, data: newFolder };
+            }
+            if (url === '/api/files/create') {
+              const newFile = { id: `file${Date.now()}`, folderId: data.folderId, name: data.name || 'Untitled.xlsx', type: 'excel', createdAt: new Date().toISOString(), sheets: [{ id: `s${Date.now()}`, name: 'Sheet1', data: [[]] }] };
+              mockApi._db.files.push(newFile);
+              return { status: 201, data: newFile };
+            }
+            if (url === '/api/files/upload') {
+              const newFile = { id: `file${Date.now()}`, folderId: data.get('folderId'), name: data.get('file').name, type: 'excel', createdAt: new Date().toISOString(), sheets: [{ id: `s${Date.now()}`, name: 'Sheet1', data: [['(Uploaded Data)'], ['Cell 1', 'Cell 2'], ['Cell 3', 'Cell 4']] }] };
+              mockApi._db.files.push(newFile);
+              return { status: 201, data: newFile };
+            }
+            if (url.startsWith('/api/files/addSheet/')) {
+              const fileId = url.split('/')[3];
+              const file = mockApi._db.files.find((f) => f.id === fileId);
+              if (file) {
+                const newSheet = { id: `s${Date.now()}`, name: `Sheet${file.sheets.length + 1}`, data: [[]] };
+                file.sheets.push(newSheet);
+                return { status: 201, data: newSheet };
+              }
+              return Promise.reject({ status: 404, data: { message: 'File not found.' } });
+            }
+            return Promise.reject({ status: 404, data: { message: 'API endpoint not found.' } });
+          },
+          get: async (url) => {
+            await mockApi._delay();
+            const [path, queryString] = url.split('?');
+            const params = new URLSearchParams(queryString);
+            if (path === '/api/folders') {
+              const userId = 'u1';
+              const folders = mockApi._db.folders.filter((f) => f.userId === userId);
+              return { status: 200, data: folders };
+            }
+            if (path === '/api/files') {
+              const folderId = params.get('folderId');
+              if (!folderId) return Promise.reject({ status: 400, data: { message: 'folderId is required.' } });
+              const files = mockApi._db.files.filter((f) => f.folderId === folderId);
+              return { status: 200, data: files };
+            }
+            if (path.startsWith('/api/files/view/')) {
+              const fileId = path.split('/')[3];
+              const file = mockApi._db.files.find((f) => f.id === fileId);
+              if (file) return { status: 200, data: file };
+              return Promise.reject({ status: 404, data: { message: 'File not found.' } });
+            }
+            return Promise.reject({ status: 404, data: { message: 'API endpoint not found.' } });
+          },
+          delete: async (url) => {
+            await mockApi._delay();
+            if (url.startsWith('/api/files/')) {
+              const fileId = url.split('/')[2];
+              const index = mockApi._db.files.findIndex(f => f.id === fileId);
+              if (index > -1) {
+                const deletedFile = mockApi._db.files.splice(index, 1);
+                return { status: 200, data: deletedFile[0] };
+              }
+              return Promise.reject({ status: 404, data: { message: 'File not found' } });
+            }
+            if (url.startsWith('/api/folders/')) {
+              const folderId = url.split('/')[2];
+              const index = mockApi._db.folders.findIndex(f => f.id === folderId);
+              if (index > -1) {
+                mockApi._db.files = mockApi._db.files.filter(f => f.folderId !== folderId);
+                const deletedFolder = mockApi._db.folders.splice(index, 1);
+                return { status: 200, data: deletedFolder[0] };
+              }
+              return Promise.reject({ status: 404, data: { message: 'Folder not found' } });
+            }
+            return Promise.reject({ status: 404, data: { message: 'API endpoint not found.' } });
+          },
+        };
+        const axios = mockApi; // Use mockApi as axios
+
+        // --- DYNAMIC DATA ---
+        const countryStates = {
+          USA: ['California', 'New York', 'Texas', 'Florida'],
+          Canada: ['Ontario', 'Quebec', 'British Columbia', 'Alberta'],
+          India: ['Maharashtra', 'Delhi', 'Karnataka', 'Tamil Nadu'],
+          UK: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
+        };
+
+        // --- APP STATE ---
+        let state = {
+            user: null,
+            token: null,
+            folders: [],
+            files: [],
+            selectedFolder: null,
+            selectedFile: null,
+            loading: true
+        };
+
+        // --- DOM REFERENCES ---
+        const pages = {
+            login: document.getElementById('loginPage'),
+            register: document.getElementById('registerPage'),
+            workspace: document.getElementById('workspacePage'),
+            loading: document.getElementById('loadingSpinner'),
+        };
+        const toastContainer = document.getElementById('toast-container');
+        const dialogContainer = document.getElementById('dialog-container');
+        
+        // Register Page Elements
+        const registerForm = document.getElementById('register-form');
+        const registerCountrySelect = document.getElementById('register-country');
+        const registerStateSelect = document.getElementById('register-state');
+        
+        // Login Page Elements
+        const loginForm = document.getElementById('login-form');
+
+        // Workspace Elements
+        const navbarEl = document.getElementById('navbar');
+        const sidebarEl = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const mainContentEl = document.getElementById('mainContent');
+        const excelViewerEl = document.getElementById('excelViewer');
+
+        // --- TOAST SYSTEM ---
+        function addToast(title, description, variant = 'default') {
+            const id = `toast-${Date.now()}`;
+            const variants = {
+                default: 'bg-white border-slate-200',
+                success: 'bg-green-50 border-green-200',
+                destructive: 'bg-red-50 border-red-200',
+            };
+
+            const toastHTML = `
+                <div id="${id}" class="p-4 rounded-lg shadow-lg border ${variants[variant]} flex items-start space-x-3 transition-all duration-300 transform translate-y-10 opacity-0">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-slate-900">${title}</p>
+                        ${description ? `<p class="text-sm text-slate-600 mt-1">${description}</p>` : ''}
+                    </div>
+                    <button class="toast-close-btn p-1 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-100">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            `;
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            
+            const toastEl = document.getElementById(id);
+            // Animate in
+            setTimeout(() => {
+                toastEl.classList.remove('translate-y-10');
+                toastEl.classList.remove('opacity-0');
+            }, 10);
+
+            const removeToast = () => {
+                toastEl.classList.add('opacity-0');
+                toastEl.classList.add('translate-x-[100%]');
+                setTimeout(() => toastEl.remove(), 300);
+            };
+
+            toastEl.querySelector('.toast-close-btn').addEventListener('click', removeToast);
+            setTimeout(removeToast, 3000);
+        }
+
+        // --- DIALOG (MODAL) SYSTEM ---
+        function showDialog({ title, description, contentHTML, footerHTML }) {
+            dialogContainer.innerHTML = `
+                <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" id="dialog-overlay"></div>
+                <div class="fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border border-slate-200 bg-white p-6 shadow-lg rounded-2xl" id="dialog-content">
+                    <div class="flex flex-col space-y-2 text-center sm:text-left">
+                        <h2 class="text-lg font-semibold">${title}</h2>
+                        <p class="text-sm text-slate-500">${description}</p>
+                    </div>
+                    ${contentHTML || ''}
+                    <div class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 mt-4">
+                        ${footerHTML}
+                    </div>
+                    <button id="dialog-close-x" class="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100">
+                        ${ICONS.x.replace('h-5 w-5', 'h-4 w-4')}
+                    </button>
+                </div>
+            `;
+            dialogContainer.classList.remove('hidden');
+
+            const closeDialog = () => dialogContainer.classList.add('hidden');
+            
+            document.getElementById('dialog-overlay').addEventListener('click', closeDialog);
+            document.getElementById('dialog-close-x').addEventListener('click', closeDialog);
+            
+            // Attach close handlers to any buttons with `data-dialog-close`
+            dialogContainer.querySelectorAll('[data-dialog-close]').forEach(btn => {
+                btn.addEventListener('click', closeDialog);
+            });
+        }
+        
+        function hideDialog() {
+            dialogContainer.classList.add('hidden');
+        }
+
+        // --- PAGE/STATE MANAGEMENT ---
+        function showPage(pageId) {
+            Object.values(pages).forEach(page => page.classList.add('hidden'));
+            if (pages[pageId]) {
+                pages[pageId].classList.remove('hidden');
+            }
+        }
+
+        function showLoading(isLoading) {
+            pages.loading.classList.toggle('hidden', !isLoading);
+        }
+
+        // --- AUTH LOGIC ---
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const button = document.getElementById('login-button');
+            
+            button.disabled = true;
+            button.textContent = 'Signing In...';
+
+            try {
+                const response = await axios.post('/api/login', { email, password });
+                const { user, token, message } = response.data;
+                
+                state.user = user;
+                state.token = token;
+                localStorage.setItem('authToken', token);
+                
+                addToast('Login Successful', `Welcome back, ${user.name}!`, 'success');
+                window.location.hash = '#workspace';
+            } catch (error) {
+                addToast('Login Failed', error.data.message, 'destructive');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Sign In';
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            if (data.password !== data.confirmPassword) {
+                addToast('Error', 'Passwords do not match.', 'destructive');
+                return;
+            }
+            
+            const button = document.getElementById('register-button');
+            button.disabled = true;
+            button.textContent = 'Creating Account...';
+            
+            try {
+                const { confirmPassword, ...dataToSubmit } = data;
+                const response = await axios.post('/api/register', dataToSubmit);
+                addToast('Registration Successful', response.data.message, 'success');
+                window.location.hash = '#login';
+            } catch (error) {
+                addToast('Registration Failed', error.data.message, 'destructive');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Create Account';
+            }
+        }
+
+        function handleLogout() {
+            state.user = null;
+            state.token = null;
+            state.folders = [];
+            state.files = [];
+            state.selectedFolder = null;
+            state.selectedFile = null;
+            localStorage.removeItem('authToken');
+            window.location.hash = '#login';
+            addToast('Logged Out', 'You have been successfully logged out.', 'success');
+        }
+
+        async function checkAuth() {
+            showLoading(true);
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                try {
+                    // MOCK: Simulate token verification
+                    const userId = token.split('-')[2];
+                    const mockUser = mockApi._db.users.find(u => u.id === userId);
+                    if (mockUser) {
+                        const { password, ...userData } = mockUser;
+                        state.user = userData;
+                        state.token = token;
+                        return true;
+                    } else {
+                        throw new Error('Invalid token');
+                    }
+                } catch (error) {
+                    localStorage.removeItem('authToken');
+                    return false;
+                } finally {
+                    showLoading(false);
+                }
+            }
+            showLoading(false);
+            return false;
+        }
+
+        // --- RENDER FUNCTIONS ---
+        function renderNavbar() {
+            navbarEl.innerHTML = `
+                <div class="flex items-center">
+                    <button id="toggle-sidebar-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium hover:bg-slate-100 h-10 w-10 md:hidden mr-2">
+                        ${ICONS.menu}
+                    </button>
+                    <h1 class="text-xl font-semibold hidden md:block">My Workspace</h1>
+                </div>
+                
+                <div class="flex-1 max-w-md mx-4">
+                    <div class="relative">
+                        ${ICONS.search}
+                        <input type="search" placeholder="Search folders and files..." class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm pl-10">
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm font-medium hidden sm:inline">
+                        Hi, ${state.user?.name.split(' ')[0] || 'User'}
+                    </span>
+                    <button id="navbar-logout-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-slate-200 bg-white hover:bg-slate-100 h-9 px-3">
+                        ${ICONS.logout}
+                        Logout
+                    </button>
+                </div>
+            `;
+            // Add event listeners
+            navbarEl.querySelector('#toggle-sidebar-btn').addEventListener('click', toggleSidebar);
+            navbarEl.querySelector('#navbar-logout-btn').addEventListener('click', handleLogout);
+        }
+
+        async function renderSidebar() {
+            sidebarEl.innerHTML = `
+                <div class="flex-1 space-y-2 overflow-y-auto">
+                    <button id="add-folder-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-slate-900 text-white hover:bg-slate-900/90 h-10 px-4 py-2 w-full justify-start">
+                        ${ICONS.plus}
+                        Add Folder
+                    </button>
+                    <div class="pt-4 space-y-1">
+                        <h4 class="px-3 text-xs font-medium text-slate-500 uppercase">Folders</h4>
+                        <div id="folder-list-container">
+                            <p class="px-3 text-sm text-slate-500">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-slate-200">
+                    <button id="sidebar-logout-btn" class="inline-flex items-center justify-start rounded-md text-sm font-medium hover:bg-slate-100 h-10 px-4 py-2 w-full">
+                        ${ICONS.logout}
+                        Logout
+                    </button>
+                </div>
+            `;
+            
+            // Add listeners for sidebar buttons
+            sidebarEl.querySelector('#add-folder-btn').addEventListener('click', showAddFolderDialog);
+            sidebarEl.querySelector('#sidebar-logout-btn').addEventListener('click', handleLogout);
+
+            // Fetch and render folders
+            try {
+                const response = await axios.get('/api/folders');
+                state.folders = response.data;
+                const folderListContainer = document.getElementById('folder-list-container');
+                
+                if (state.folders.length === 0) {
+                    folderListContainer.innerHTML = `<p class="px-3 text-sm text-slate-500">No folders found.</p>`;
+                } else {
+                    folderListContainer.innerHTML = state.folders.map(folder => `
+                        <button 
+                            class="folder-btn inline-flex items-center justify-start rounded-md text-sm font-medium ${state.selectedFolder?.id === folder.id ? 'bg-slate-100' : 'hover:bg-slate-100'} h-10 px-4 py-2 w-full"
+                            data-folder-id="${folder.id}"
+                        >
+                            ${ICONS.folder}
+                            <span class="truncate">${folder.name}</span>
+                        </button>
+                    `).join('');
+                }
+                
+                // Add listeners for each folder button
+                folderListContainer.querySelectorAll('.folder-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const folderId = btn.dataset.folderId;
+                        state.selectedFolder = state.folders.find(f => f.id === folderId);
+                        renderSidebar(); // Re-render sidebar for active state
+                        renderMainContent(); // Re-render main content
+                        if (window.innerWidth < 768) toggleSidebar(false); // Close mobile sidebar
+                    });
+                });
+
+                // Select first folder by default if none selected
+                if (!state.selectedFolder && state.folders.length > 0) {
+                    state.selectedFolder = state.folders[0];
+                    renderSidebar();
+                    renderMainContent();
+                }
+
+            } catch (error) {
+                addToast('Error', 'Failed to fetch folders.', 'destructive');
+                document.getElementById('folder-list-container').innerHTML = `<p class="px-3 text-sm text-red-500">Error loading folders.</p>`;
+            }
+        }
+
+        async function renderMainContent() {
+            if (!state.selectedFolder) {
+                mainContentEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-64 border border-dashed border-slate-300 rounded-lg">
+                        ${ICONS.folderLarge}
+                        <p class="mt-2 text-slate-500">Select a folder from the sidebar to view its files.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            mainContentEl.innerHTML = `
+                <header class="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-semibold">${state.selectedFolder.name}</h2>
+                        <p class="text-sm text-slate-500">Manage your files in this folder</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="upload-file-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-slate-200 bg-white hover:bg-slate-100 h-9 px-3">
+                            ${ICONS.upload}
+                            Upload
+                        </button>
+                        <button id="create-file-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-slate-900 text-white hover:bg-slate-900/90 h-9 px-3">
+                            ${ICONS.plus}
+                            Create Excel File
+                        </button>
+                    </div>
+                </header>
+                <div id="file-list-container">
+                    <p>Loading files...</p>
+                </div>
+            `;
+            
+            // Add listeners for header buttons
+            mainContentEl.querySelector('#upload-file-btn').addEventListener('click', showUploadFileDialog);
+            mainContentEl.querySelector('#create-file-btn').addEventListener('click', handleCreateFile);
+
+            // Fetch and render files
+            const fileListContainer = document.getElementById('file-list-container');
+            try {
+                const response = await axios.get(`/api/files?folderId=${state.selectedFolder.id}`);
+                state.files = response.data;
+
+                if (state.files.length === 0) {
+                    fileListContainer.innerHTML = `
+                        <div class="flex flex-col items-center justify-center h-64 border border-dashed border-slate-300 rounded-lg">
+                            ${ICONS.file}
+                            <p class="mt-2 text-slate-500">No files in this folder.</p>
+                            <p class="text-sm text-slate-400">Upload or create a new one to get started.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                fileListContainer.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 text-sm font-medium text-slate-500">Name</th>
+                                    <th class="p-3 text-sm font-medium text-slate-500 hidden md:table-cell">Type</th>
+                                    <th class="p-3 text-sm font-medium text-slate-500 hidden md:table-cell">Date Created</th>
+                                    <th class="p-3 text-sm font-medium text-slate-500 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${state.files.map(file => `
+                                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                        <td class="p-3 font-medium flex items-center">
+                                            ${ICONS.fileExcel}
+                                            <span class="truncate">${file.name}</span>
+                                        </td>
+                                        <td class="p-3 text-sm text-slate-600 hidden md:table-cell">${file.type}</td>
+                                        <td class="p-3 text-sm text-slate-600 hidden md:table-cell">
+                                            ${new Date(file.createdAt).toLocaleDateString()}
+                                        </td>
+                                        <td class="p-3 text-right">
+                                            <div class="flex justify-end space-x-1">
+                                                <button class="view-file-btn inline-flex items-center justify-center rounded-md text-sm font-medium hover:bg-slate-100 h-8 w-8" data-file-id="${file.id}">
+                                                    ${ICONS.eye}
+                                                </button>
+                                                <button class="delete-file-btn inline-flex items-center justify-center rounded-md text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 h-8 w-8" data-file-id="${file.id}">
+                                                    ${ICONS.trash}
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+
+                // Add file action listeners
+                fileListContainer.querySelectorAll('.view-file-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const file = state.files.find(f => f.id === btn.dataset.fileId);
+                        showExcelViewer(file);
+                    });
+                });
+                
+                fileListContainer.querySelectorAll('.delete-file-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const file = state.files.find(f => f.id === btn.dataset.fileId);
+                        showDeleteFileDialog(file);
+                    });
+                });
+
+            } catch (error) {
+                addToast('Error', 'Failed to fetch files.', 'destructive');
+                fileListContainer.innerHTML = `<p class="text-red-500">Error loading files.</p>`;
+            }
+        }
+
+        async function showExcelViewer(file) {
+            state.selectedFile = file;
+            excelViewerEl.innerHTML = `<p class="p-4">Loading file...</p>`;
+            excelViewerEl.classList.remove('translate-x-full');
+
+            try {
+                const response = await axios.get(`/api/files/view/${file.id}`);
+                const fileData = response.data;
+                state.selectedFile = fileData; // Update state with full file data
+                renderExcelViewer(fileData);
+            } catch (error) {
+                addToast('Error', 'Failed to load file data.', 'destructive');
+                hideExcelViewer();
+            }
+        }
+
+        function hideExcelViewer() {
+            excelViewerEl.classList.add('translate-x-full');
+            state.selectedFile = null;
+        }
+
+        function renderExcelViewer(fileData, activeSheetId = null) {
+            const currentActiveSheetId = activeSheetId || fileData.sheets[0]?.id;
+            const activeSheet = fileData.sheets.find(s => s.id === currentActiveSheetId);
+
+            excelViewerEl.innerHTML = `
+                <!-- Header -->
+                <header class="flex items-center justify-between p-4 border-b border-slate-200 flex-shrink-0">
+                    <div class="flex items-center truncate">
+                        ${ICONS.fileExcel.replace('h-5 w-5', 'h-5 w-5 mr-2')}
+                        <h3 class="font-semibold truncate">${fileData.name}</h3>
+                    </div>
+                    <button id="close-viewer-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium hover:bg-slate-100 h-10 w-10">
+                        ${ICONS.x}
+                    </button>
+                </header>
+                
+                <!-- Sheet Tabs -->
+                <div class="flex items-center border-b border-slate-200 p-2 space-x-1 flex-shrink-0">
+                    ${fileData.sheets.map(sheet => `
+                        <button 
+                            class="sheet-tab-btn inline-flex items-center justify-center rounded-md text-sm font-medium ${currentActiveSheetId === sheet.id ? 'bg-slate-100' : 'hover:bg-slate-100'} h-9 px-3"
+                            data-sheet-id="${sheet.id}"
+                        >
+                            ${sheet.name}
+                        </button>
+                    `).join('')}
+                    <button id="add-sheet-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium hover:bg-slate-100 h-8 w-8">
+                        ${ICONS.plus.replace('mr-2', '')}
+                    </button>
+                </div>
+
+                <!-- Sheet Content -->
+                <div class="flex-1 overflow-auto p-4">
+                    ${renderSheetContent(activeSheet)}
+                </div>
+            `;
+            
+            // Add listeners
+            excelViewerEl.querySelector('#close-viewer-btn').addEventListener('click', hideExcelViewer);
+            excelViewerEl.querySelector('#add-sheet-btn').addEventListener('click', handleAddSheet);
+            excelViewerEl.querySelectorAll('.sheet-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    renderExcelViewer(fileData, btn.dataset.sheetId); // Re-render with new active sheet
+                });
+            });
+        }
+        
+        function renderSheetContent(sheet) {
+            if (!sheet || sheet.data.length === 0 || (sheet.data.length === 1 && sheet.data[0].length === 0)) {
+                return `<p class="text-slate-500">No rows to show.</p>`;
+            }
+            return `
+                <table class="min-w-full border-collapse border border-slate-300">
+                    <tbody>
+                        ${sheet.data.map(row => `
+                            <tr class="even:bg-slate-50">
+                                ${row.map(cell => `
+                                    <td class="border border-slate-200 p-2 text-sm">${cell}</td>
+                                `).join('')}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // --- WORKSPACE ACTIONS ---
+        function toggleSidebar(forceState) {
+            const isOpen = sidebarEl.classList.contains('translate-x-0');
+            if (typeof forceState === 'boolean') {
+                sidebarEl.classList.toggle('translate-x-0', forceState);
+                sidebarEl.classList.toggle('-translate-x-full', !forceState);
+                sidebarOverlay.classList.toggle('hidden', !forceState);
+            } else {
+                sidebarEl.classList.toggle('translate-x-0');
+                sidebarEl.classList.toggle('-translate-x-full');
+                sidebarOverlay.classList.toggle('hidden');
+            }
+        }
+        
+        function showAddFolderDialog() {
+            showDialog({
+                title: "Add New Folder",
+                description: "Enter a name for your new folder.",
+                contentHTML: `
+                    <form id="add-folder-form">
+                        <input class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm" id="new-folder-name" placeholder="e.g. 'Q1 Budget'" required autofocus>
+                    </form>
+                `,
+                footerHTML: `
+                    <button type="button" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-slate-200 bg-white hover:bg-slate-100 h-10 px-4 py-2" data-dialog-close>Cancel</button>
+                    <button type="submit" form="add-folder-form" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-slate-900 text-white hover:bg-slate-900/90 h-10 px-4 py-2">Create</button>
+                `
+            });
+            
+            document.getElementById('add-folder-form').addEventListener('submit', handleAddFolder);
+        }
+        
+        async function handleAddFolder(e) {
+            e.preventDefault();
+            const folderName = document.getElementById('new-folder-name').value;
+            if (!folderName) return;
+            
+            try {
+                const response = await axios.post('/api/folders/create', { name: folderName, userId: state.user.id });
+                state.folders.push(response.data);
+                state.selectedFolder = response.data; // Select new folder
+                addToast('Success', `Folder "${folderName}" created.`, 'success');
+                hideDialog();
+                renderSidebar(); // Refresh sidebar
+                renderMainContent(); // Refresh main content
+            } catch (error) {
+                addToast('Error', 'Failed to create folder.', 'destructive');
+            }
+        }
+
+        function showUploadFileDialog() {
+            showDialog({
+                title: "Upload Excel File",
+                description: `Select an .xlsx file to upload to "${state.selectedFolder.name}".`,
+                contentHTML: `
+                    <form id="upload-file-form">
+                        <input type="file" id="file-to-upload" class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium" accept=".xlsx" required>
+                    </form>
+                `,
+                footerHTML: `
+                    <button type="button" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-slate-200 bg-white hover:bg-slate-100 h-10 px-4 py-2" data-dialog-close>Cancel</button>
+                    <button type="submit" form="upload-file-form" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-slate-900 text-white hover:bg-slate-900/90 h-10 px-4 py-2">Upload</button>
+                `
+            });
+            
+            document.getElementById('upload-file-form').addEventListener('submit', handleUploadFile);
+        }
+        
+        async function handleUploadFile(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('file-to-upload');
+            const file = fileInput.files[0];
+            if (!file || !state.selectedFolder) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('folderId', state.selectedFolder.id);
+
+            try {
+                await axios.post('/api/files/upload', formData);
+                addToast('Success', `File "${file.name}" uploaded.`, 'success');
+                hideDialog();
+                renderMainContent(); // Refresh files
+            } catch (error) {
+                 addToast('Error', 'Failed to upload file.', 'destructive');
+            }
+        }
+        
+        async function handleCreateFile() {
+            if (!state.selectedFolder) return;
+            try {
+                await axios.post('/api/files/create', { folderId: state.selectedFolder.id, name: 'Untitled.xlsx' });
+                addToast('Success', 'New Excel file created.', 'success');
+                renderMainContent(); // Refresh files
+            } catch (error) {
+                addToast('Error', 'Failed to create file.', 'destructive');
+            }
+        }
+
+        function showDeleteFileDialog(file) {
+            showDialog({
+                title: "Are you sure?",
+                description: `This action cannot be undone. This will permanently delete <span class="font-medium text-slate-900">${file.name}</span>.`,
+                footerHTML: `
+                    <button type="button" class="inline-flex items-center justify-center rounded-md text-sm font-medium border border-slate-200 bg-white hover:bg-slate-100 h-10 px-4 py-2" data-dialog-close>Cancel</button>
+                    <button type="button" id="confirm-delete-btn" class="inline-flex items-center justify-center rounded-md text-sm font-medium bg-red-600 text-white hover:bg-red-600/90 h-10 px-4 py-2">Delete</button>
+                `
+            });
+            
+            document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+                try {
+                    await axios.delete(`/api/files/${file.id}`);
+                    addToast('Success', `File "${file.name}" deleted.`, 'success');
+                    hideDialog();
+                    renderMainContent(); // Refresh files
+                } catch (error) {
+                    addToast('Error', 'Failed to delete file.', 'destructive');
+                }
+            });
+        }
+        
+        async function handleAddSheet() {
+            if (!state.selectedFile) return;
+            try {
+                const response = await axios.post(`/api/files/addSheet/${state.selectedFile.id}`);
+                addToast('Success', 'New sheet added', 'success');
+                // Refresh viewer
+                await showExcelViewer(state.selectedFile);
+                // Re-render with new sheet active
+                renderExcelViewer(state.selectedFile, response.data.id);
+            } catch (error) {
+                addToast('Error', 'Failed to add sheet', 'destructive');
+            }
+        }
+
+        // --- ROUTER ---
+        async function router() {
+            const hash = window.location.hash || '#';
+            const isAuthenticated = await checkAuth();
+
+            if (hash === '#workspace' || hash === '#') {
+                if (isAuthenticated) {
+                    showPage('workspace');
+                    // Render workspace UI
+                    renderNavbar();
+                    renderSidebar();
+                    renderMainContent();
+                } else {
+                    window.location.hash = '#login';
+                }
+            } else if (hash === '#login') {
+                if (isAuthenticated) {
+                    window.location.hash = '#workspace';
+                } else {
+                    showPage('login');
+                }
+            } else if (hash === '#register') {
+                if (isAuthenticated) {
+                    window.location.hash = '#workspace';
+                } else {
+                    showPage('register');
+                    // Populate country dropdown
+                    registerCountrySelect.innerHTML = '<option value="">Select a country</option>' + 
+                        Object.keys(countryStates).map(c => `<option value="${c}">${c}</option>`).join('');
+                }
+            } else {
+                window.location.hash = '#'; // Redirect to home
+            }
+        }
+
+        // --- INITIALIZATION ---
+        function init() {
+            // Attach permanent listeners
+            window.addEventListener('hashchange', router);
+            window.addEventListener('load', router);
+            
+            // Register form listeners
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            registerCountrySelect.addEventListener('change', (e) => {
+                const states = countryStates[e.target.value] || [];
+                registerStateSelect.innerHTML = '<option value="">Select a state</option>' + 
+                    states.map(s => `<option value="${s}">${s}</option>`).join('');
+                registerStateSelect.disabled = states.length === 0;
+            });
+
+            // Sidebar overlay listener
+            sidebarOverlay.addEventListener('click', () => toggleSidebar(false));
+
+            // Start the app
+            router();
+        }
+
+        init();
+    </script>
+</body>
+</html>
